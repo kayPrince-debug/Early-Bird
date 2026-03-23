@@ -1,0 +1,44 @@
+.root {
+  background: var(--color-off);
+}
+
+.heroBand {
+  padding-block: var(--space-9) var(--space-6);
+  background: linear-gradient(
+    180deg,
+    rgba(15, 118, 110, 0.1) 0%,
+    rgba(245, 245, 245, 1) 100%
+  );
+}
+
+.lede {
+  margin: var(--space-4) 0 0;
+  color: var(--color-ink-muted);
+  font-size: 1.05rem;
+}
+
+.section {
+  padding-block: var(--space-10);
+}
+
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-9);
+  }
+}
+
+.formCol {
+  min-width: 0;
+}
+
+.faq {
+  display: grid;
+  gap: var(--space-4);
+}

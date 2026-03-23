@@ -1,0 +1,95 @@
+.section {
+  padding-block: var(--space-10);
+  background: var(--color-off);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-9);
+  }
+}
+
+.visual {
+  position: relative;
+}
+
+.frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-1.25deg);
+  border: 1px solid var(--color-line);
+}
+
+@media (max-width: 899px) {
+  .frame {
+    transform: rotate(0deg);
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  transform: scale(1);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.frame:hover .image {
+  transform: scale(1.05);
+}
+
+.stamp {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+  background: rgba(26, 26, 46, 0.86);
+  border: 1px solid rgba(245, 245, 245, 0.18);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.stampText {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.kicker {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--color-accent);
+}
+
+.p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 1.05rem;
+  max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame:hover .image {
+    transform: none;
+  }
+}

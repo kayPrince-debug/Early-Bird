@@ -1,0 +1,129 @@
+.anchor {
+  scroll-margin-top: 96px;
+}
+
+.footer {
+  background: var(--color-navy);
+  color: rgba(245, 245, 245, 0.88);
+  padding-block: var(--space-9) var(--space-7);
+  margin-top: var(--space-10);
+  border-top: 1px solid rgba(245, 245, 245, 0.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
+    align-items: start;
+  }
+}
+
+.brandBlock {
+  max-width: 40ch;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  margin: 0 0 var(--space-3);
+  color: var(--color-paper);
+}
+
+.tag {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.72);
+  line-height: 1.55;
+}
+
+.label {
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: rgba(245, 245, 245, 0.55);
+}
+
+.line {
+  margin: 0 0 var(--space-2);
+  color: rgba(245, 245, 245, 0.82);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.footerLink {
+  text-decoration: none;
+  color: rgba(245, 245, 245, 0.86);
+  display: inline-flex;
+  transition:
+    color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.footerLink:hover {
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.socials {
+  margin-top: var(--space-5);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.social {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(245, 245, 245, 0.9);
+  background: rgba(245, 245, 245, 0.06);
+  border: 1px solid rgba(245, 245, 245, 0.12);
+  transition:
+    transform 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+}
+
+.social:hover {
+  transform: scale(1.15);
+  color: var(--color-navy);
+  background: var(--color-gold);
+}
+
+.svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bottom {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(245, 245, 245, 0.1);
+}
+
+.copy {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.55);
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerLink:hover,
+  .social:hover {
+    transform: none;
+  }
+}

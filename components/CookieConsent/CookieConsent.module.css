@@ -1,0 +1,122 @@
+.root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2600;
+  padding: var(--space-5);
+  pointer-events: none;
+}
+
+.panel {
+  pointer-events: auto;
+  width: min(100%, 980px);
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: rgba(250, 247, 240, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lift);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+  transform: translate3d(0, 0, 0);
+  animation: cookieIn 0.45s var(--ease-out) both;
+}
+
+@keyframes cookieIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .panel {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-weight: 900;
+  color: var(--color-navy);
+  font-size: 1.05rem;
+}
+
+.body {
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+.learn {
+  font-weight: 800;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.35);
+  width: fit-content;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: stretch;
+}
+
+.accept {
+  min-height: 48px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: var(--color-gold);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.decline {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--color-navy);
+  background: #fff;
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.accept:hover,
+.decline:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accept:hover,
+  .decline:hover {
+    transform: none;
+  }
+}

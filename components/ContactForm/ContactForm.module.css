@@ -1,0 +1,125 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--color-navy);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  color: var(--color-ink);
+  background: #fff;
+  transition:
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: rgba(226, 183, 20, 0.85);
+  box-shadow: 0 0 0 4px rgba(226, 183, 20, 0.18);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.submit {
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 900;
+  color: var(--color-navy);
+  background: var(--color-gold);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.submit:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.submit:active {
+  transform: translateY(0);
+}
+
+.success {
+  border-top: 1px solid rgba(26, 26, 46, 0.08);
+  padding-top: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.successText {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.mailto {
+  display: inline-flex;
+  width: fit-content;
+  font-weight: 900;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(15, 118, 110, 0.35);
+  padding-bottom: 2px;
+  transition:
+    color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.mailto:hover {
+  transform: translateY(-2px);
+  color: var(--color-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit:hover,
+  .mailto:hover {
+    transform: none;
+  }
+}

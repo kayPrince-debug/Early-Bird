@@ -1,0 +1,244 @@
+.shell {
+  position: relative;
+  min-height: min(92vh, 920px);
+  overflow: clip;
+  background: var(--color-navy);
+  color: var(--color-paper);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.bgParallax {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  will-change: transform;
+}
+
+.imageFrame {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 35%;
+  filter: saturate(1.04) contrast(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageMotion {
+    animation: none !important;
+  }
+}
+
+.imageMotion {
+  animation: heroZoom 18s var(--ease-out) forwards;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.darkOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(5.5rem, 10vw, 8.5rem);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-7);
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
+  }
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  border: 1px solid rgba(245, 245, 245, 0.22);
+  background: rgba(245, 245, 245, 0.06);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin: 0 0 var(--space-5);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 6px rgba(226, 183, 20, 0.18);
+}
+
+.title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  max-width: 16ch;
+}
+
+.titleMotion {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  animation: heroIn 0.85s var(--ease-out) forwards;
+}
+
+.subMotion {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  animation: heroIn 0.85s var(--ease-out) 0.15s forwards;
+}
+
+.ctaMotion {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  animation: heroIn 0.85s var(--ease-out) 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleMotion,
+  .subMotion,
+  .ctaMotion {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@keyframes heroIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.subtitle {
+  margin: 0 0 var(--space-6);
+  max-width: 52ch;
+  color: rgba(245, 245, 245, 0.82);
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.secondaryAsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  color: var(--color-paper);
+  background: transparent;
+  border: 1px solid rgba(245, 245, 245, 0.55);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    background 0.3s var(--ease-out);
+}
+
+.secondaryAsLink:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 245, 245, 0.9);
+  background: rgba(245, 245, 245, 0.08);
+}
+
+.secondaryAsLink:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondaryAsLink:hover {
+    transform: none;
+  }
+}
+
+.sideCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(245, 245, 245, 0.16);
+  background: rgba(26, 26, 46, 0.35);
+  backdrop-filter: blur(10px);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-lift);
+  transform: rotate(1.2deg);
+}
+
+@media (max-width: 899px) {
+  .sideCard {
+    transform: rotate(0deg);
+  }
+}
+
+.sideTitle {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.sideList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sideItem {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  color: rgba(245, 245, 245, 0.86);
+  font-size: 0.95rem;
+}
+
+.badge {
+  margin-top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color-gold);
+  flex: none;
+}
